@@ -4,6 +4,7 @@ class GildedRose {
     private static final String AGED_BRIE = "Aged Brie";
     private static final String BACKSTAGE_PASSES = "Backstage passes to a TAFKAL80ETC concert";
     private static final String SULFURAS = "Sulfuras, Hand of Ragnaros";
+    private static final String CONJURED_PREFIX = "Conjured";
     private static final int MIN_QUALITY = 0;
     private static final int MAX_QUALITY = 50;
     private static final int BACKSTAGE_FIRST_BONUS_DAYS = 10;
@@ -28,7 +29,13 @@ class GildedRose {
             }
             case AGED_BRIE -> updateAgedBrie(item);
             case BACKSTAGE_PASSES -> updateBackstagePasses(item);
-            default -> updateNormalItem(item);
+            default -> {
+                if (item.name.startsWith(CONJURED_PREFIX)) {
+                    updateConjuredItem(item);
+                } else {
+                    updateNormalItem(item);
+                }
+            }
         }
     }
 
@@ -56,6 +63,12 @@ class GildedRose {
     private static void updateNormalItem(Item item) {
         item.sellIn = item.sellIn - 1;
         decreaseQuality(item, isExpired(item) ? 2 : 1);
+    }
+
+    /** Degrades twice as fast as a normal item. */
+    private static void updateConjuredItem(Item item) {
+        item.sellIn = item.sellIn - 1;
+        decreaseQuality(item, isExpired(item) ? 4 : 2);
     }
 
     private static boolean isExpired(Item item) {

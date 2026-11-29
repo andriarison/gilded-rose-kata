@@ -48,9 +48,12 @@ class GildedRoseTest {
         PASS + "|  0| 20| -1|  0",
         PASS + "| 10| 49|  9| 50",
         PASS + "|  5| 48|  4| 50",
-        // Conjured is not handled yet: it behaves like a normal item
-        "Conjured Mana Cake|  3|  6|  2|  5",
-        "Conjured Mana Cake|  0|  6| -1|  4",
+        // Conjured items degrade twice as fast as normal items
+        "Conjured Mana Cake|  3|  6|  2|  4",
+        "Conjured Mana Cake|  0|  6| -1|  2",
+        "Conjured Mana Cake|  3|  1|  2|  0",
+        "Conjured Mana Cake|  0|  3| -1|  0",
+        "Conjured Mana Cake|  0| 50| -1| 46",
     })
     void updatesSellInAndQuality(String name, int sellIn, int quality, int expectedSellIn, int expectedQuality) {
         Item item = afterOneDay(name.trim(), sellIn, quality);
