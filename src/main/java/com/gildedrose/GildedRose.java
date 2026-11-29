@@ -4,6 +4,10 @@ class GildedRose {
     private static final String AGED_BRIE = "Aged Brie";
     private static final String BACKSTAGE_PASSES = "Backstage passes to a TAFKAL80ETC concert";
     private static final String SULFURAS = "Sulfuras, Hand of Ragnaros";
+    private static final int MIN_QUALITY = 0;
+    private static final int MAX_QUALITY = 50;
+    private static final int BACKSTAGE_FIRST_BONUS_DAYS = 10;
+    private static final int BACKSTAGE_SECOND_BONUS_DAYS = 5;
 
     Item[] items;
 
@@ -29,38 +33,46 @@ class GildedRose {
     }
 
     private static void updateAgedBrie(Item item) {
-        if (item.quality < 50) {
-            item.quality = item.quality + 1;
-        }
         item.sellIn = item.sellIn - 1;
-        if (item.sellIn < 0 && item.quality < 50) {
-            item.quality = item.quality + 1;
-        }
+        increaseQuality(item, isExpired(item) ? 2 : 1);
     }
 
+    /** Thresholds are checked on the days left before the update (10 and 5 days). */
     private static void updateBackstagePasses(Item item) {
-        if (item.quality < 50) {
-            item.quality = item.quality + 1;
-            if (item.sellIn < 11 && item.quality < 50) {
-                item.quality = item.quality + 1;
-            }
-            if (item.sellIn < 6 && item.quality < 50) {
-                item.quality = item.quality + 1;
-            }
+        int increase = 1;
+        if (item.sellIn <= BACKSTAGE_FIRST_BONUS_DAYS) {
+            increase++;
         }
+        if (item.sellIn <= BACKSTAGE_SECOND_BONUS_DAYS) {
+            increase++;
+        }
+        increaseQuality(item, increase);
         item.sellIn = item.sellIn - 1;
-        if (item.sellIn < 0) {
+        if (isExpired(item)) {
             item.quality = 0;
         }
     }
 
     private static void updateNormalItem(Item item) {
-        if (item.quality > 0) {
-            item.quality = item.quality - 1;
-        }
         item.sellIn = item.sellIn - 1;
-        if (item.sellIn < 0 && item.quality > 0) {
-            item.quality = item.quality - 1;
+        decreaseQuality(item, isExpired(item) ? 2 : 1);
+    }
+
+    private static boolean isExpired(Item item) {
+        return item.sellIn < 0;
+    }
+
+    /** Never goes above 50; an item already above 50 is left as it is. */
+    private static void increaseQuality(Item item, int amount) {
+        if (item.quality < MAX_QUALITY) {
+            item.quality = Math.min(item.quality + amount, MAX_QUALITY);
+        }
+    }
+
+    /** Never goes below 0; an item already at 0 or below is left as it is. */
+    private static void decreaseQuality(Item item, int amount) {
+        if (item.quality > MIN_QUALITY) {
+            item.quality = Math.max(item.quality - amount, MIN_QUALITY);
         }
     }
 }
