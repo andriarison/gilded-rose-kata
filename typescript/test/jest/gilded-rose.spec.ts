@@ -34,12 +34,12 @@ const cases: OneDayCase[] = [
   [pass, 10, 49, 9, 50],
   [pass, 5, 48, 4, 50],
 
-  // The starter code treats Conjured items like ordinary items.
-  [conjured, 3, 6, 2, 5],
-  [conjured, 0, 6, -1, 4],
+  // Conjured items lose quality twice as fast as ordinary items.
+  [conjured, 3, 6, 2, 4],
+  [conjured, 0, 6, -1, 2],
   [conjured, 3, 1, 2, 0],
-  [conjured, 0, 3, -1, 1],
-  [conjured, 0, 50, -1, 48],
+  [conjured, 0, 3, -1, 0],
+  [conjured, 0, 50, -1, 46],
 ];
 
 describe('GildedRose.updateQuality after one day', () => {

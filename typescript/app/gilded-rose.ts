@@ -36,7 +36,7 @@ function updateItem(item: Item): void {
       updateBackstagePasses(item);
       return;
     default:
-      updateNormalItem(item);
+      updateDegradingItem(item, item.name.startsWith('Conjured') ? 2 : 1);
   }
 }
 
@@ -59,16 +59,12 @@ function updateBackstagePasses(item: Item): void {
   if (daysLeft < 6) increaseQuality(item);
 }
 
-function updateNormalItem(item: Item): void {
+function updateDegradingItem(item: Item, dailyLoss: number): void {
   item.sellIn--;
-  decreaseQuality(item);
-  if (item.sellIn < 0) decreaseQuality(item);
+  const loss = item.sellIn < 0 ? dailyLoss * 2 : dailyLoss;
+  if (item.quality > 0) item.quality = Math.max(0, item.quality - loss);
 }
 
 function increaseQuality(item: Item): void {
   if (item.quality < 50) item.quality++;
-}
-
-function decreaseQuality(item: Item): void {
-  if (item.quality > 0) item.quality--;
 }
