@@ -4,17 +4,20 @@ declare(strict_types=1);
 
 namespace GildedRose;
 
-final class StandardItem extends PerishableItem
+class StandardItem extends PerishableItem
 {
-    private const DAILY_LOSS = 1;
-
-    protected function updateDailyQuality(): void
+    protected function dailyLoss(): int
     {
-        $this->decreaseQuality(self::DAILY_LOSS);
+        return 1;
     }
 
-    protected function adjustExpiredQuality(): void
+    final protected function updateDailyQuality(): void
     {
-        $this->decreaseQuality(self::DAILY_LOSS);
+        $this->decreaseQuality($this->dailyLoss());
+    }
+
+    final protected function adjustExpiredQuality(): void
+    {
+        $this->decreaseQuality($this->dailyLoss());
     }
 }

@@ -7,17 +7,10 @@ namespace GildedRose;
 /**
  * Degrades twice as fast as a standard item.
  */
-final class ConjuredItem extends PerishableItem
+final class ConjuredItem extends StandardItem
 {
-    private const DAILY_LOSS = 2;
-
-    protected function updateDailyQuality(): void
+    protected function dailyLoss(): int
     {
-        $this->decreaseQuality(self::DAILY_LOSS);
-    }
-
-    protected function adjustExpiredQuality(): void
-    {
-        $this->decreaseQuality(self::DAILY_LOSS);
+        return 2 * parent::dailyLoss();
     }
 }
