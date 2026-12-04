@@ -6,7 +6,6 @@
         "php": "^8.0"
     },
     "require-dev": {
-        "approvals/approval-tests": "dev-Main",
         "phpunit/phpunit": "^9.5",
         "phpstan/phpstan": "^1.9",
         "phpstan/phpstan-phpunit": "^1.3",
