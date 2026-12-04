@@ -9,8 +9,8 @@ use GildedRose\Item;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Characterization tests: they describe what the code does today, one rule per line,
- * after a single day. They do not judge whether the behaviour is right.
+ * One rule per line, after a single day. The Conjured cases specify the new feature;
+ * the others are characterization tests, recorded on the original code.
  */
 final class GildedRoseTest extends TestCase
 {
@@ -75,7 +75,10 @@ final class GildedRoseTest extends TestCase
         yield 'pass at 10 days never goes above 50' => [self::PASS, 10, 49, 9, 50];
         yield 'pass at 5 days never goes above 50' => [self::PASS, 5, 48, 4, 50];
 
-        yield 'conjured item is still a normal item' => [self::CONJURED, 3, 6, 2, 5];
-        yield 'expired conjured item is still a normal item' => [self::CONJURED, 0, 6, -1, 4];
+        yield 'conjured item loses 2' => [self::CONJURED, 3, 6, 2, 4];
+        yield 'conjured item loses 4 once expired' => [self::CONJURED, 0, 6, -1, 2];
+        yield 'conjured item never goes below 0' => [self::CONJURED, 3, 1, 2, 0];
+        yield 'expired conjured item never goes below 0' => [self::CONJURED, 0, 3, -1, 0];
+        yield 'expired conjured item at 50 loses 4' => [self::CONJURED, 0, 50, -1, 46];
     }
 }

@@ -15,13 +15,24 @@ final class StockItemFactory
 
     private const SULFURAS = 'Sulfuras, Hand of Ragnaros';
 
+    private const CONJURED_PREFIX = 'Conjured';
+
     public static function fromItem(Item $item): StockItem
     {
         return match ($item->name) {
             self::AGED_BRIE => new AgedBrie($item),
             self::BACKSTAGE_PASSES => new BackstagePass($item),
             self::SULFURAS => new LegendaryItem(),
-            default => new StandardItem($item),
+            default => self::fromOrdinaryItem($item),
         };
+    }
+
+    private static function fromOrdinaryItem(Item $item): StockItem
+    {
+        if (str_starts_with($item->name, self::CONJURED_PREFIX)) {
+            return new ConjuredItem($item);
+        }
+
+        return new StandardItem($item);
     }
 }
